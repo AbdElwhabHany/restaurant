@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فرايز بلدي | الموقع الرسمي</title>
+<style>
+body{margin:0;font-family:"Cairo",sans-serif;background:#f7f8fa;color:#333}
+header{display:flex;justify-content:flex-end;align-items:center;background:linear-gradient(135deg,#ff512f,#dd2476);color:#fff;padding:20px;box-shadow:0 3px 8px rgba(0,0,0,.1)}
+header img{height:60px;margin-left:10px}
+header h1{margin-left:auto;font-size:24px;font-weight:700}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;background:#fff;margin:15px auto;padding:20px;border-radius:16px;max-width:1200px;box-shadow:0 6px 18px rgba(0,0,0,.1)}
+.hero-img{width:350px;border-radius:16px;overflow:hidden}
+.hero-img img{width:100%;height:250px;object-fit:cover;transition:transform .5s}
+.hero-img img:hover{transform:scale(1.05)}
+.hero-text{flex:1}
+.hero-text h2{font-size:28px;margin-bottom:10px;color:#ff512f}
+.hero-text p{opacity:.85;font-size:16px;margin-bottom:15px}
+.hero-text button{margin-right:10px}
+nav{display:flex;justify-content:center;gap:10px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.05);padding:10px;position:sticky;top:0;z-index:1000}
+nav button{cursor:pointer;background:linear-gradient(135deg,#fefefe,#f3f3f3);border:none;padding:10px 20px;border-radius:12px;font-weight:700;font-size:14px;transition:all .3s ease}
+nav button:hover{background:linear-gradient(135deg,#ff512f,#dd2476);color:#fff;transform:scale(1.05)}
+.main{display:flex;max-width:1200px;margin:0 auto;padding:15px;gap:15px}
+.menu{flex:2}
+.cart{flex:1;position:sticky;top:100px;height:fit-content;background:#fff;border-radius:12px;padding:15px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.menu-item{background:#fff;border-radius:12px;padding:10px;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.05);display:flex;align-items:center;gap:10px}
+.menu-item img{width:60px;height:60px;object-fit:cover;border-radius:12px}
+.menu-info{flex:1;text-align:right}
+.menu-info strong{display:block;font-size:16px;color:#dd2476}
+.menu-info div{font-size:14px;opacity:.8}
+.cart-item{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee;font-size:14px}
+.cart-item:last-child{border-bottom:none}
+#notify{position:fixed;top:-60px;left:50%;transform:translateX(-50%);background:#ff512f;color:#fff;padding:12px 24px;border-radius:8px;font-weight:700;opacity:0;transition:all .4s ease;z-index:2000}
+.btn{cursor:pointer;border:none;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;transition:all .3s ease;box-shadow:0 4px 12px rgba(0,0,0,.1);position:relative;overflow:hidden;margin:3px}
+.btn::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:rgba(255,255,255,.15);transition:left .3s ease}
+.btn:hover::before{left:0}
+.btn-red{background:#ff512f;color:#fff}
+.btn-red:hover{transform:scale(1.05);box-shadow:0 6px 18px rgba(255,81,47,.4)}
+.btn-light{background:linear-gradient(135deg,#fefefe,#f3f3f3);color:#333}
+.btn-light:hover{transform:scale(1.05);box-shadow:0 6px 18px rgba(0,0,0,.1)}
+h2{margin-top:30px;margin-bottom:5px;color:#ff512f}
+footer{background:#fefefe;padding:20px;text-align:center;box-shadow:0 -3px 8px rgba(0,0,0,.05);margin-top:30px}
+footer div{margin-bottom:8px}
+footer a{color:#ff512f;font-weight:700;text-decoration:none}
+@media(max-width:880px){.hero{flex-direction:column}.hero-img img{height:200px}.main{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/ش.png" alt="شعار">
+  <h1>فرايز بلدي</h1>
+</header>
+
+<div class="hero">
+  <div class="hero-text">
+    <h2>فرايز بلدي — طازج ومقرمش</h2>
+    <p>نُقدّم لك وجبات سريعة بطابع فاخر… نكهة راقية، خدمة سريعة، تجربة لا تُنسى.</p>
+    <button class="btn btn-red" onclick="document.getElementById('menuMain').scrollIntoView({behavior:'smooth'})">اطلب الآن</button>
+    <button class="btn btn-light" onclick="document.getElementById('cartSection').scrollIntoView({behavior:'smooth'})">السلة</button>
+  </div>
+  <div class="hero-img">
+    <img src="assets/ش ت.png" alt="صورة هيرو">
+  </div>
+</div>
+
+<nav>
+  <button onclick="document.getElementById('menuMain').scrollIntoView({behavior:'smooth'})">الأطباق الرئيسية</button>
+  <button onclick="document.getElementById('extras').scrollIntoView({behavior:'smooth'})">الإضافات</button>
+  <button onclick="document.getElementById('drinks').scrollIntoView({behavior:'smooth'})">العصائر</button>
+  <button onclick="document.getElementById('cartSection').scrollIntoView({behavior:'smooth'})">السلة</button>
+</nav>
+
+<div id="notify"></div>
+
+<div class="main">
+  <div class="menu">
+    <h2 id="menuMain">الأطباق الرئيسية</h2>
+    <div id="menuMainList"></div>
+    <h2 id="extras">الإضافات</h2>
+    <div id="menuExtrasList"></div>
+    <h2 id="drinks">العصائر والمشروبات</h2>
+    <div id="menuDrinksList"></div>
+  </div>
+
+  <div class="cart" id="cartSection">
+    <h3>السلة</h3>
+    <div id="cartList"></div>
+    <div style="margin-top:10px;">
+      <strong>خطوات الطلب:</strong>
+      <ol>
+        <li>اختر طلبك</li>
+        <li>أكد الطلب</li>
+        <li>الدفع عند الاستلام</li>
+      </ol>
+    </div>
+    <strong>الإجمالي: <span id="total">0</span> ريال</strong>
+    <div class="checkout" style="margin-top:10px;text-align:center;">
+      <button class="btn btn-red" id="checkoutBtn">تأكيد الطلب</button>
+      <button class="btn btn-light" id="clearBtn">إفراغ السلة</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+   <div>للتواصل: <a href="tel:+966555240263">966555240263+</a></div>
+  <div style="font-size:12px;color:#999;">© 2025 فرايز بلدي — جميع الحقوق محفوظة</div>
+</footer>
+
+<script>
+const menu=[
+  {id:1,name:'تشيكن فرايز بلدي',price:18,cat:'main',img:'assets/بر.png'},
+  {id:2,name:'كرسبي',price:10,cat:'main',img:'assets/كر.png'},
+  {id:3,name:'فرايز بلدي',price:8,cat:'main',img:'assets/بط.png'},
+  {id:4,name:'صوص تشيكن بلدي',price:2,cat:'extra',img:'assets/ك.png'},
+  {id:5,name:'صوص ثوم بلدي',price:2,cat:'extra',img:'assets/ث.png'},
+  {id:6,name:'إضافة جبنة موزاريلا',price:5,cat:'extra',img:'assets/م.png'},
+  {id:7,name:'ماء صغير',price:0.5,cat:'drink',img:'assets/م ص.png'},
+  {id:8,name:'ماء كبير',price:1,cat:'drink',img:'assets/م ك.jpg'},
+  {id:9,name:'كينزا متنوع',price:2,cat:'drink',img:'assets/كي.jpeg'}
+];
+let cart=[];
+
+function showNotification(msg){
+  const n=document.getElementById('notify');
+  n.innerText=msg;
+  n.style.top='20px';n.style.opacity='1';
+  setTimeout(()=>{n.style.top='-60px';n.style.opacity='0';},2000);
+}
+
+function renderMenu(){
+  const mainList=document.getElementById('menuMainList');
+  const extrasList=document.getElementById('menuExtrasList');
+  const drinksList=document.getElementById('menuDrinksList');
+  mainList.innerHTML='';extrasList.innerHTML='';drinksList.innerHTML='';
+  menu.forEach(item=>{
+    const div=document.createElement('div');div.className='menu-item';
+    div.innerHTML=`<img src="${item.img}"><div class="menu-info"><strong>${item.name}</strong><div>${item.price} ريال</div></div>
+    <button class="btn btn-light" onclick="addToCart(${item.id})">إضافة</button>`;
+    if(item.cat==='main')mainList.appendChild(div);
+    else if(item.cat==='extra')extrasList.appendChild(div);
+    else drinksList.appendChild(div);
+  });
+}
+
+function addToCart(id){
+  const item=menu.find(m=>m.id===id);if(!item)return;
+  const found=cart.find(c=>c.id===id);
+  if(found)found.qty++;else cart.push({id:item.id,name:item.name,price:item.price,qty:1});
+  renderCart();showNotification('تم إضافة '+item.name);
+}
+
+function renderCart(){
+  const cl=document.getElementById('cartList');const total=document.getElementById('total');
+  if(cart.length===0){cl.innerHTML='لا توجد طلبات';total.innerText='0';return;}
+  cl.innerHTML='';let sum=0;
+  cart.forEach(c=>{
+    sum+=c.price*c.qty;
+    const div=document.createElement('div');div.className='cart-item';
+    div.innerHTML=`${c.name} × ${c.qty} <span>${(c.price*c.qty).toFixed(2)} ر. 
+    <button class="btn btn-light" onclick="changeQty(${c.id},1)">+</button>
+    <button class="btn btn-light" onclick="changeQty(${c.id},-1)">-</button></span>`;
+    cl.appendChild(div);
+  });
+  total.innerText=sum.toFixed(2);
+}
+
+function changeQty(id,delta){
+  const item=cart.find(c=>c.id===id);if(!item)return;
+  item.qty+=delta;if(item.qty<=0)cart=cart.filter(c=>c.id!==id);
+  renderCart();
+}
+
+// زر تأكيد الطلب يفتح واتساب مع ملخص الطلب
+document.getElementById('checkoutBtn').addEventListener('click',()=>{
+  if(cart.length===0){alert('السلة فارغة');return;}
+  const text=encodeURIComponent(generateSummary());
+  const url=`https://wa.me/966555240263?text=${text}`;
+  window.open(url,'_blank');
+});
+
+// زر إفراغ السلة
+document.getElementById('clearBtn').addEventListener('click',()=>{
+  cart=[];renderCart();showNotification('تم إفراغ السلة');
+});
+
+function generateSummary(){
+  let s=`فرايز بلدي - ملخص الطلب\n----------------------------------\n`;
+  let tot=0;cart.forEach(c=>{s+=`${c.name} × ${c.qty} — ${(c.price*c.qty).toFixed(2)} ريال سعودي.\n`;tot+=c.price*c.qty;});
+  s+=`----------------------------------\nالإجمالي: ${(tot).toFixed(2)} ريال سعودي.\nخطوة الدفع: الدفع عند الاستلام\nشكرا لطلبك!\n`;return s;
+}
+
+renderMenu();
+renderCart();
+</script>
+</body>
+</html>
